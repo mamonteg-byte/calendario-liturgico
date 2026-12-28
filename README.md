@@ -1,6 +1,6 @@
 # Calendario Litúrgico
 
-App web del calendario litúrgico de la Arquidiócesis de Santiago de Chile, de diciembre de 2026 a diciembre de 2027. Se instala en Android y iPhone, y funciona sin conexión.
+App web, no oficial, con el calendario litúrgico para la Arquidiócesis de Santiago de Chile, de diciembre de 2026 a diciembre de 2027. Se instala en Android y iPhone, y funciona sin conexión.
 
 - `dias.json`: los días del calendario.
 - `ajustes.js`: correcciones de color por fecha.

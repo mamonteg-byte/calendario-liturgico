@@ -27,7 +27,7 @@ const Salterio = (() => {
   const base = l => l.normalize('NFD').replace(/\p{M}/gu, '').toUpperCase();
   // Cita ya escapada: que no se corte un tramo de versículos como 27-33.
   const cita = h => h.split(' ').map(t => t.includes('-') ? `<span class="nc">${t}</span>` : t).join(' ');
-  // Logo «App by Michel Montégu», versión marca de agua (sello) para fondo oscuro.
-  const FIRMA = `<span class="firma"><svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="16" fill="#fff"/><path d="M17 46V20l15 17 15-17v26" fill="none" stroke="#1E1B4B" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/><circle cx="52" cy="12" r="5" fill="#F59E0B"/></svg><span>App by <b>Michel Montégu</b></span></span>`;
+  // Logo «App by Michel Montégu» como marca de agua: un solo tono translúcido, con la M calada.
+  const FIRMA = `<span class="firma"><svg viewBox="0 0 64 64" aria-hidden="true"><mask id="calado"><rect width="64" height="64" rx="16" fill="#fff"/><path d="M17 46V20l15 17 15-17v26" fill="none" stroke="#000" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/><circle cx="52" cy="12" r="5"/></mask><rect width="64" height="64" fill="currentColor" mask="url(#calado)"/></svg><span>App by <b>Michel Montégu</b></span></span>`;
   return { inicial, parte, base, cita, FIRMA };
 })();

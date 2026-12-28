@@ -24,9 +24,9 @@ h1,h2{font-weight:600;margin:0;line-height:1.08}
 .g{color:var(--rub);font-weight:600}
 .tinta{width:12px;border:1px solid var(--oro);border-radius:1px}
 .nc{white-space:nowrap}
-/* Logo del autor: sello translúcido, con su propia letra (Space Grotesk) */
+/* Logo del autor como marca de agua, con su propia letra (Space Grotesk) */
 @font-face{font-family:"Space Grotesk";font-weight:400;font-display:swap;src:url(fuentes/space-grotesk-latin-400-normal.woff2) format("woff2")}
 @font-face{font-family:"Space Grotesk";font-weight:700;font-display:swap;src:url(fuentes/space-grotesk-latin-700-normal.woff2) format("woff2")}
-.firma{display:inline-flex;align-items:center;gap:7px;margin-top:12px;padding:4px 11px 4px 5px;border-radius:999px;background:#ffffff1c;color:#ffffffd9;font:400 13px/1.2 "Space Grotesk",system-ui,sans-serif;white-space:nowrap}
-.firma svg{width:18px;height:18px;flex:none}.firma b{font-weight:700;color:#fff}
-@media(max-width:350px){.firma{font-size:11.5px;gap:5px;padding-right:8px}.firma svg{width:16px;height:16px}}
+.firma{display:inline-flex;align-items:center;gap:7px;margin-top:12px;color:#fff;opacity:.6;font:400 13px/1.2 "Space Grotesk",system-ui,sans-serif;white-space:nowrap}
+.firma svg{width:18px;height:18px;flex:none}.firma b{font-weight:700}
+@media(max-width:350px){.firma{font-size:11.5px;gap:5px}.firma svg{width:16px;height:16px}}
