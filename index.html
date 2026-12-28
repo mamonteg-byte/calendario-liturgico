@@ -1,6 +1,6 @@
 <!DOCTYPE html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Calendario Litúrgico 2027</title>
-<meta name="claude:search" content="Calendario litúrgico católico de 2027 para Santiago de Chile, día por día. Se abre en el mes actual, con el día de hoy marcado; se elige el mes en un menú desplegable y se ve la lista de sus días con celebración, enlace a la liturgia del día, rango, tiempo, ciclo, y columnas con el tomo y la semana de la Liturgia de las Horas, cuyo encabezado queda fijo. Tiene el aspecto de un salterio iluminado y se puede instalar en el teléfono. Se puede buscar un santo o fiesta y filtrar por rango. También: ordo, santoral, fiestas.">
+<meta name="claude:search" content="Calendario litúrgico católico para Santiago de Chile, día por día. Se abre en el mes actual, con el día de hoy marcado; se elige el mes en un menú desplegable y se ve la lista de sus días con celebración, enlace a la liturgia del día, rango, tiempo, ciclo, y columnas con el tomo y la semana de la Liturgia de las Horas, cuyo encabezado queda fijo. Tiene el aspecto de un salterio iluminado y se puede instalar en el teléfono. Se puede buscar un santo o fiesta y filtrar por rango. También: ordo, santoral, fiestas.">
 <meta name="theme-color" content="#1d3f94"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Calendario Litúrgico">
 <link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="iconos/180.png"><link rel="icon" href="iconos/192.png">
 <link rel="stylesheet" href="salterio.css">
@@ -61,23 +61,29 @@ h1,header p{text-wrap:balance}.t,.s,.o{text-wrap:pretty}#h{font-size:18px}footer
 @media(min-width:400px) and (max-width:699px){.op .links{margin-right:0}} /* aquí la nota «Oficio propio» queda a su altura */
 @media(max-width:358px){.t,.F .t,.S .t{font-size:18px}}
 </style></head><body>
-<header><span id="ini"></span><div><h1>Calendario Litúrgico 2027</h1><p>Con las fiestas propias de Santiago de Chile</p><p class="nota">Calendario no oficial, hecho para uso personal.</p><div id="firma"></div></div></header><div class="filete"></div>
+<header><span id="ini"></span><div><h1 id="titulo">Calendario Litúrgico 2027</h1><p>Con las fiestas propias de Santiago de Chile</p><p class="nota">Calendario no oficial, hecho para uso personal.</p><div id="firma"></div></div></header><div class="filete"></div>
 <main><div class="tools"><input id="q" type="search" placeholder="Buscar un santo o una fiesta" aria-label="Buscar">
 <select id="f" aria-label="Filtrar por rango"><option value="">Todos los días</option><option value="SF">Solemnidades y fiestas</option><option value="SFM">Solemnidades, fiestas y memorias</option></select></div>
 <p id="h" aria-live="polite"></p><details><summary>Cómo leer este calendario</summary><p><b>Liturgia del día.</b> El enlace abre los textos de la misa de ese día en Eucaristía Diaria, del Arzobispado de Santiago. Los meses más lejanos aún no están publicados.<br><b>Rosario.</b> Cada día indica qué misterios se rezan. Al tocarlo se abre la sección «El Santo Rosario», con los misterios y cómo se reza.<br><b>Liturgia de las Horas.</b> Las columnas de la derecha indican el tomo y la semana del salterio. La semana nueva empieza el sábado, con las primeras Vísperas del domingo. La nota «Oficio propio» avisa que ese día se reza el oficio de la celebración, con sus textos y salmos.</p><p><b>Tintas.</b> Los domingos, las solemnidades y las fiestas llevan el título entero en rojo. La franja junto a cada día es el color litúrgico.</p></details><div id="cab"><div id="cols"><div class="elige"><select id="mes" aria-label="Elegir el mes"></select><button id="ir">Hoy</button></div><span>Tomo</span><span>Semana<br>del salterio</span></div><div class="filete"></div></div><ol id="list"></ol></main>
 <section id="ros" hidden><div class="barra"><button id="volver">‹ Volver al calendario</button><h1 tabindex="-1">El Santo Rosario</h1></div><div class="filete"></div><div class="cuerpo"><div><div class="grupos" id="grupos" role="group" aria-label="Misterios"></div><h2 id="cual"></h2><p id="dias"></p><ol id="cinco"></ol></div><div class="como"><h2>Cómo se reza</h2><svg class="dib" viewBox="0 0 352 490" role="img" aria-label="Señal de la Cruz, Credo y 3 Ave Marías. En cada uno de los cinco misterios, 1 Padre Nuestro, 10 Ave Marías, Gloria y jaculatoria. Al terminar, Salve, Padre Nuestro, Ave María y Gloria."><use href="#rosario"/></svg></div><div><h2>Jaculatoria</h2><p class="jac">Oh Jesús mío, perdona nuestros pecados, líbranos del fuego del infierno. Lleva al Cielo a todas las almas, especialmente a las más necesitadas de tu infinita misericordia.</p></div></div></section>
-<footer><div id="instala" hidden><button id="inst" hidden>Instalar la app</button><details id="como"><summary>Instalar en el teléfono</summary><p><b>iPhone:</b> abre esta página en Safari, toca Compartir y luego «Agregar a inicio».</p><p><b>Android:</b> en Chrome abre el menú y toca «Instalar app» o «Agregar a la pantalla principal».</p></details></div><details id="fuentes"><summary>Fuentes:</summary><p>Celebraciones y rangos según <a href="https://gcatholic.org/calendar/2027/CL-ztia1-es">GCatholic, Santiago 2027</a>. Tiempos, colores y ciclos calculados con <a href="https://github.com/romcal/romcal">romcal</a>, calendario de Chile. Tomos según la <a href="https://litpress.org/Products/2820/Liturgia-de-las-Horas-Vol-4">edición aprobada para Chile y otros países</a>. La liturgia del día se abre en <a href="https://www.eucaristiadiaria.cl/calendario.php">Eucaristía Diaria</a>, del Arzobispado de Santiago.</p></details>No es un ordo oficial. Versión 41.</footer>
+<footer><div id="instala" hidden><button id="inst" hidden>Instalar la app</button><details id="como"><summary>Instalar en el teléfono</summary><p><b>iPhone:</b> abre esta página en Safari, toca Compartir y luego «Agregar a inicio».</p><p><b>Android:</b> en Chrome abre el menú y toca «Instalar app» o «Agregar a la pantalla principal».</p></details></div><details id="fuentes"><summary>Fuentes:</summary><p>Celebraciones y rangos según <a id="gc" href="https://gcatholic.org/calendar/2027/CL-ztia1-es">GCatholic, Santiago 2027</a>. Tiempos, colores y ciclos calculados con <a href="https://github.com/romcal/romcal">romcal</a>, calendario de Chile. Tomos según la <a href="https://litpress.org/Products/2820/Liturgia-de-las-Horas-Vol-4">edición aprobada para Chile y otros países</a>. La liturgia del día se abre en <a href="https://www.eucaristiadiaria.cl/calendario.php">Eucaristía Diaria</a>, del Arzobispado de Santiago.</p></details>No es un ordo oficial. Versión 42.</footer>
 <script src="salterio.js"></script><script src="ajustes.js"></script><script type="module">
-const D=await (await fetch('dias.json')).json(),$=i=>document.getElementById(i),MM=['Enero','Febrero','Marzo','Abril','Mayo','Junio','Julio','Agosto','Septiembre','Octubre','Noviembre','Diciembre'];
+const TODO=await (await fetch('dias.json')).json(),$=i=>document.getElementById(i),MM=['Enero','Febrero','Marzo','Abril','Mayo','Junio','Julio','Agosto','Septiembre','Octubre','Noviembre','Diciembre'];
 const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt()+';'),nrm=s=>s.normalize('NFD').replace(/\p{M}/gu,'').toLowerCase();
 const css=c=>c.length?`var(--${c[0]})`:'transparent',L={solemnidad:'S',fiesta:'F',memoria:'M','triduo pascual':'S','conmemoración de los difuntos':'S'};
 const iso=()=>{const d=new Date();return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`};
-const K=[...new Set(D.map(x=>x.fecha.slice(0,7)))],mes=k=>`${MM[+k.slice(5)-1]} ${k.slice(0,4)}`;let hoy=iso(),m=K[0];
-for(const x of D)if(AJUSTES.colores[x.fecha])x.colores=[AJUSTES.colores[x.fecha]];
+let D=[],K=[],anio=0,m='';const mes=k=>`${MM[+k.slice(5)-1]} ${k.slice(0,4)}`;let hoy=iso();
+// El I Domingo de Adviento (el primero desde el 27 de noviembre) la app pasa sola al año siguiente:
+// muestra desde el mes en que empieza ese Adviento hasta diciembre, si dias.json ya trae ese año.
+const adviento=a=>{const d=new Date(Date.UTC(a,10,27));d.setUTCDate(27+(7-d.getUTCDay())%7);return d.toISOString().slice(0,10)};
+function ponerAnio(){const y=+hoy.slice(0,4),fin=+TODO.at(-1).fecha.slice(0,4),a=Math.min(hoy>=adviento(y)?y+1:y,fin);if(a==anio)return;anio=a;
+ const desde=adviento(a-1).slice(0,7);D=TODO.filter(x=>x.fecha.slice(0,7)>=desde&&x.fecha<=a+'-12-31');K=[...new Set(D.map(x=>x.fecha.slice(0,7)))];
+ $('mes').innerHTML=K.map(k=>`<option value="${k}">${mes(k)}</option>`).join('');document.title=$('titulo').textContent='Calendario Litúrgico '+a;
+ $('gc').href=`https://gcatholic.org/calendar/${a}/CL-ztia1-es`;$('gc').textContent='GCatholic, Santiago '+a}
+for(const x of TODO)if(AJUSTES.colores[x.fecha])x.colores=[AJUSTES.colores[x.fecha]];
 const mo=x=>+x.fecha.slice(5,7)-1;
 $('firma').outerHTML=Salterio.FIRMA;$('ini').outerHTML=Salterio.inicial('C');
 const versal=t=>{const [l,r]=Salterio.parte(t);return `<span class="v">${esc(l)}</span>${esc(r)}`};
-$('mes').innerHTML=K.map(k=>`<option value="${k}">${mes(k)}</option>`).join('');
 const cap=s=>s[0].toUpperCase()+s.slice(1);
 // Misterios del rosario según el día de la semana (Rosarium Virginis Mariae, 38).
 const ROSARIO={
@@ -130,7 +136,7 @@ $('mes').onchange=()=>{m=$('mes').value;$('q').value='';draw();$('list').firstEl
 $('q').oninput=$('f').onchange=draw;
 // Abre arriba, en el mes actual y con hoy marcado, sin saltar al día; el salto lo da solo el botón «Hoy».
 // Si la página quedó abierta desde otro día, se vuelve a abrir así al mostrarse.
-function abrir(){hoy=iso();const k=hoy.slice(0,7);m=K.includes(k)?k:hoy<K[0]?K[0]:K[K.length-1];$('mes').value=m;$('q').value='';$('f').value='';draw();scrollTo(0,0)}
+function abrir(){hoy=iso();ponerAnio();const k=hoy.slice(0,7);m=K.includes(k)?k:hoy<K[0]?K[0]:K[K.length-1];$('mes').value=m;$('q').value='';$('f').value='';draw();scrollTo(0,0)}
 $('ir').onclick=()=>{abrir();document.querySelector('.hoy')?.scrollIntoView({block:'start'})};history.scrollRestoration='manual';document.addEventListener('visibilitychange',()=>{if(!document.hidden&&hoy!=iso())abrir()});
 await document.fonts.ready;abrir();if(pedida())pantalla(pedida());
 // Instalar: solo donde el navegador permite guardar la app para usarla sin conexión.
