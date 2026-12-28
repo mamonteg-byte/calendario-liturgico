@@ -1,0 +1,72 @@
+<!DOCTYPE html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Calendario litúrgico 2027</title>
+<meta name="claude:search" content="Calendario litúrgico católico de 2027 para Santiago de Chile, día por día. Se abre en el día de hoy; se elige el mes en un menú desplegable y se ve la lista de sus días con celebración, enlace a la liturgia del día, rango, tiempo, ciclo, y columnas con el tomo y la semana de la Liturgia de las Horas, cuyo encabezado queda fijo. Tiene el aspecto de un salterio iluminado y se puede instalar en el teléfono. Se puede buscar un santo o fiesta y filtrar por rango. También: ordo, santoral, fiestas.">
+<meta name="theme-color" content="#1d3f94"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Calendario Litúrgico">
+<link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="iconos/180.png"><link rel="icon" href="iconos/192.png">
+<link rel="stylesheet" href="salterio.css">
+<style>
+header,main,footer{padding:clamp(22px,4vw,44px) max(16px,calc((100% - 1000px)/2))}
+header{background:#1d3f94;color:#fff6da;display:flex;align-items:center;gap:clamp(14px,3vw,30px)}header .ini{--c:#a81f14;--r:#f09a86;width:clamp(104px,24vw,190px);flex:none}
+h1{font-size:clamp(32px,6.4vw,58px)}header p{margin:10px 0 0;max-width:48ch;font-size:19px}
+main{padding-top:24px}
+.dot{display:inline-block;width:12px;height:16px;border:1px solid var(--oro);vertical-align:-2px;margin-right:7px}
+.tools{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:10px}
+input,select{font:18px "EB Garamond",Georgia,serif;min-height:46px;padding:0 12px;border:1.5px solid var(--oro);border-radius:2px;background:var(--bg);color:var(--ink)}
+#q{flex:1 1 220px}
+details{margin-bottom:12px;max-width:68ch}summary{cursor:pointer;color:var(--rub);min-height:44px;padding-top:8px}details p{margin:0 0 10px}
+#cab{position:sticky;top:0;z-index:2;background:var(--bg);padding-top:12px}
+ol,ul{list-style:none;margin:0;padding:0}
+#list>li,#cols{display:grid;grid-template-columns:40px 12px minmax(0,1fr) 42px 66px;gap:10px}
+#list>li{padding:12px 0;border-bottom:1px solid var(--line)}
+#cols{font-size:16px;line-height:1.1;font-style:italic;color:var(--rub);padding-bottom:8px;align-items:end}#cols span,.n{text-align:center}.n{font:21px/1.3 var(--versal)}@media(min-width:700px){#list>li,#cols{grid-template-columns:62px 14px minmax(0,1fr) 80px 110px}}
+.d{line-height:1.1;font-size:16px;color:var(--soft);text-align:center}.d b{display:block;font:28px/1 "EB Garamond",Georgia,serif;color:var(--ink)}.d.dom b{color:var(--rub)}
+.t{font-size:21px;line-height:1.2}.S .t{font-size:26px}.F .t{font-size:23px}.M .t{font-weight:600}
+.s{font-size:16px;color:var(--soft)}.o{font-size:17px;margin-top:3px}
+.lit{display:inline-flex;align-items:center;min-height:44px;color:var(--azul);font-weight:600;text-underline-offset:4px;text-decoration-thickness:1px}
+footer{font-size:16px;color:var(--soft)}footer a{color:inherit}
+/* Mes, Hoy y columnas: siempre a la vista */
+html{scroll-padding-top:calc(72px + env(safe-area-inset-top,0px))}
+#cab{padding-top:calc(8px + env(safe-area-inset-top,0px))}
+#cols{align-items:center}#cols .elige{grid-column:1/4;display:flex;gap:8px;text-align:left}
+#mes{flex:0 1 190px;font-weight:600;font-size:21px;padding:0 6px}
+#ir,#inst{font:600 18px "EB Garamond",Georgia,serif;min-height:46px;padding:0 13px;border:1.5px solid var(--oro);border-radius:2px;background:#a81f14;color:#fff6da;cursor:pointer}
+#ir{flex:none}@media(max-width:380px){#mes{font-size:18px;padding:0 2px}#ir{padding:0 9px}#list>li,#cols{gap:8px}}
+@media(max-width:350px){#cols .elige{grid-column:1/-1}#cols span:nth-of-type(1){grid-column:4}html{scroll-padding-top:calc(116px + env(safe-area-inset-top,0px))}}
+#h{margin:6px 0 10px;color:var(--rub);font-size:20px}#h:empty{display:none}
+#list>.hoy{background:light-dark(#efe2bd,#252c4a);box-shadow:-16px 0 light-dark(#efe2bd,#252c4a),16px 0 light-dark(#efe2bd,#252c4a)}
+footer{padding-bottom:calc(28px + env(safe-area-inset-bottom,0px))}#instala{margin:0 0 16px}
+#list>.op{grid-template-rows:auto 1fr}#list>.op>:nth-child(-n+3){grid-row:1/3}.propio{grid-column:4/6;grid-row:2;place-self:start center;background:#a81f14;color:#fff6da;border:1.5px solid var(--oro);border-radius:2px;padding:3px 8px 4px;font-weight:600;font-size:16px;line-height:1.15;text-align:center;white-space:nowrap}
+</style></head><body>
+<header><span id="ini"></span><div><h1>Calendario litúrgico 2027</h1><p>Arquidiócesis de Santiago de Chile. Celebraciones, liturgia del día y Liturgia de las Horas.</p><div id="firma"></div></div></header><div class="filete"></div>
+<main><div class="tools"><input id="q" type="search" placeholder="Buscar un santo o una fiesta" aria-label="Buscar">
+<select id="f" aria-label="Filtrar por rango"><option value="">Todos los días</option><option value="SF">Solemnidades y fiestas</option><option value="SFM">Solemnidades, fiestas y memorias</option></select></div>
+<p id="h" aria-live="polite"></p><details><summary>Cómo leer este calendario</summary><p><b>Liturgia del día.</b> El enlace abre los textos de la misa de ese día en Eucaristía Diaria, del Arzobispado de Santiago. Los meses más lejanos aún no están publicados.<br><b>Liturgia de las Horas.</b> Las columnas de la derecha indican el tomo y la semana del salterio. La semana nueva empieza el sábado, con las primeras Vísperas del domingo. «Oficio propio» avisa que la celebración tiene textos o salmos propios.</p><p><b>Tintas.</b> Los domingos, las solemnidades y las fiestas llevan el título entero en rojo. La franja junto a cada día es el color litúrgico.</p></details><div id="cab"><div id="cols"><div class="elige"><select id="mes" aria-label="Elegir el mes"></select><button id="ir">Hoy</button></div><span>Tomo</span><span>Semana<br>del salterio</span></div><div class="filete"></div></div><ol id="list"></ol></main>
+<footer><div id="instala" hidden><button id="inst" hidden>Instalar la app</button><details id="como"><summary>Instalar en el teléfono</summary><p><b>iPhone:</b> abre esta página en Safari, toca Compartir y luego «Agregar a inicio».</p><p><b>Android:</b> en Chrome abre el menú y toca «Instalar app» o «Agregar a la pantalla principal».</p></details></div>Celebraciones y rangos según <a href="https://gcatholic.org/calendar/2027/CL-ztia1-es">GCatholic, Santiago 2027</a>. Tiempos, colores y ciclos calculados con <a href="https://github.com/romcal/romcal">romcal</a>, calendario de Chile. Tomos según la <a href="https://litpress.org/Products/2820/Liturgia-de-las-Horas-Vol-4">edición aprobada para Chile y otros países</a>. La liturgia del día se abre en <a href="https://www.eucaristiadiaria.cl/calendario.php">Eucaristía Diaria</a>, del Arzobispado de Santiago. No es un ordo oficial.</footer>
+<script src="salterio.js"></script><script src="ajustes.js"></script><script type="module">
+const D=await (await fetch('dias.json')).json(),$=i=>document.getElementById(i),MM=['Enero','Febrero','Marzo','Abril','Mayo','Junio','Julio','Agosto','Septiembre','Octubre','Noviembre','Diciembre'];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt()+';'),nrm=s=>s.normalize('NFD').replace(/\p{M}/gu,'').toLowerCase();
+const css=c=>c.length?`var(--${c[0]})`:'transparent',L={solemnidad:'S',fiesta:'F',memoria:'M','triduo pascual':'S','conmemoración de los difuntos':'S'};
+const iso=()=>{const d=new Date();return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`};
+const K=[...new Set(D.map(x=>x.fecha.slice(0,7)))],mes=k=>`${MM[+k.slice(5)-1]} ${k.slice(0,4)}`;let hoy=iso(),m=K[0];
+for(const x of D)if(AJUSTES.colores[x.fecha])x.colores=[AJUSTES.colores[x.fecha]];
+const mo=x=>+x.fecha.slice(5,7)-1;
+$('firma').outerHTML=Salterio.FIRMA;$('ini').outerHTML=Salterio.inicial('C');
+const versal=t=>{const [l,r]=Salterio.parte(t);return `<span class="v">${esc(l)}</span>${esc(r)}`};
+$('mes').innerHTML=K.map(k=>`<option value="${k}">${mes(k)}</option>`).join('');
+const cap=s=>s[0].toUpperCase()+s.slice(1);
+function row(x,all){return `<li class="${L[x.rango]||''}${x.horas.propio?' op':''}${x.fecha==hoy?' hoy':''}"${x.fecha==hoy?' aria-current="date"':''}><div class="d${x.dia=='domingo'?' dom':''}"><b>${+x.fecha.slice(8)}</b>${all?MM[mo(x)].slice(0,3).toLowerCase():x.dia.slice(0,3)}</div><div class="tinta" style="background:${css(x.colores)}"></div><div><div class="t${x.dia=='domingo'||'SF'.includes(L[x.rango]||'-')?' g':''}">${versal(x.titulo)}</div><div class="s">${esc([cap(x.rango),x.tiempo,x.colores.length?x.colores.join(' o '):'sin color propio',`ciclo ${x.cicloDominical}, año ${x.cicloFerial}`].join(' · '))}</div><a class="lit" href="https://www.eucaristiadiaria.cl/dia_cal.php?fecha=${x.fecha}" target="_blank" rel="noopener" aria-label="Liturgia del día, ${+x.fecha.slice(8)} de ${MM[mo(x)].toLowerCase()}">Liturgia del día</a>${x.feria?`<div class="s">${esc(x.feria)}</div>`:''}${x.opcionales.map(o=>`<div class="o"><span class="dot" style="background:var(--${esc(o.color)})"></span>${esc(o.titulo)} <span class="s">(${esc(o.rango)})</span></div>`).join('')}</div><div class="n" aria-label="Tomo ${x.horas.tomo}">${x.horas.tomo}</div><div class="n" aria-label="Semana ${x.horas.semana} del salterio">${x.horas.semana}</div>${x.horas.propio?'<div class="propio">Oficio propio</div>':''}</li>`}
+function draw(){const q=nrm($('q').value.trim()),f=$('f').value;
+ const r=D.filter(x=>(q?nrm([x.titulo,x.feria||'',...x.opcionales.map(o=>o.titulo)].join(' ')).includes(q):x.fecha.startsWith(m))&&(!f||f.includes(L[x.rango]||'-')));
+ $('h').textContent=q?(r.length==1?'1 día encontrado':r.length+' días encontrados'):'';
+ $('list').innerHTML=r.map(x=>row(x,q)).join('')||'<li>Nada coincide con la búsqueda y el filtro.</li>';}
+$('mes').onchange=()=>{m=$('mes').value;$('q').value='';draw();$('list').firstElementChild.scrollIntoView({block:'start'})};
+$('q').oninput=$('f').onchange=draw;
+// Abre en el día de hoy; si la página quedó abierta desde otro día, vuelve a buscarlo al mostrarse.
+function irAHoy(){hoy=iso();const k=hoy.slice(0,7);m=K.includes(k)?k:hoy<K[0]?K[0]:K[K.length-1];$('mes').value=m;$('q').value='';$('f').value='';draw();document.querySelector('.hoy')?.scrollIntoView({block:'start'})}
+$('ir').onclick=irAHoy;document.addEventListener('visibilitychange',()=>{if(!document.hidden&&hoy!=iso())irAHoy()});
+await document.fonts.ready;irAHoy();
+// Instalar: solo donde el navegador permite guardar la app para usarla sin conexión.
+let aviso=null;addEventListener('beforeinstallprompt',e=>{e.preventDefault();aviso=e;$('inst').hidden=false;$('como').hidden=true});
+$('inst').onclick=async()=>{aviso.prompt();await aviso.userChoice;$('instala').hidden=true};
+try{await navigator.serviceWorker?.register('sw.js');if(navigator.serviceWorker&&!matchMedia('(display-mode: standalone)').matches&&!navigator.standalone)$('instala').hidden=false}catch{}
+</script></body></html>
