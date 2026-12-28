@@ -68,5 +68,7 @@ await document.fonts.ready;irAHoy();
 // Instalar: solo donde el navegador permite guardar la app para usarla sin conexión.
 let aviso=null;addEventListener('beforeinstallprompt',e=>{e.preventDefault();aviso=e;$('inst').hidden=false;$('como').hidden=true});
 $('inst').onclick=async()=>{aviso.prompt();await aviso.userChoice;$('instala').hidden=true};
-try{await navigator.serviceWorker?.register('sw.js');if(navigator.serviceWorker&&!matchMedia('(display-mode: standalone)').matches&&!navigator.standalone)$('instala').hidden=false}catch{}
+// Versión nueva: se busca al volver a la app y, cuando llega, la pantalla se recarga sola.
+const sw=navigator.serviceWorker;if(sw?.controller){let ya=false;sw.addEventListener('controllerchange',()=>{if(!ya){ya=true;location.reload()}})}
+try{const reg=await sw?.register('sw.js');if(reg)document.addEventListener('visibilitychange',()=>{if(!document.hidden)reg.update().catch(()=>{})});if(navigator.serviceWorker&&!matchMedia('(display-mode: standalone)').matches&&!navigator.standalone)$('instala').hidden=false}catch{}
 </script></body></html>
