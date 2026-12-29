@@ -1,5 +1,5 @@
 // Guarda la app para usarla sin conexión; con conexión busca siempre la versión nueva.
-const CACHE = 'liturgico-45';
+const CACHE = 'liturgico-46';
 const ARCHIVOS = ['./', 'index.html', 'salterio.css', 'salterio.js', 'ajustes.js', 'dias.json', 'manifest.json', 'iconos/180.png', 'iconos/192.png', 'iconos/512.png', 'iconos/mascara-512.png',
   ...['eb-garamond-latin-400-normal', 'eb-garamond-latin-400-italic', 'eb-garamond-latin-600-normal', 'uncial-antiqua-latin-400-normal', 'space-grotesk-latin-400-normal', 'space-grotesk-latin-700-normal'].map(f => `fuentes/${f}.woff2`)];
 self.addEventListener('install', e => e.waitUntil(caches.open(CACHE).then(c => c.addAll(ARCHIVOS.map(a => new Request(a, { cache: 'reload' })))).then(() => self.skipWaiting())));
